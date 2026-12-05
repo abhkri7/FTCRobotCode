@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.backend;
+package org.firstinspires.ftc.teamcode.backend.templates;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
@@ -8,13 +8,17 @@ import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.utils.Timer;
-import com.pedropathing.utils.Utils;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.backend.info.Alliance;
 import org.firstinspires.ftc.teamcode.dependencies.pedro.Constants;
-import org.firstinspires.ftc.teamcode.backend.ClassTemplates.RobotInfo;
-import org.firstinspires.ftc.teamcode.backend.ClassTemplates.RobotOpMode;
+import org.firstinspires.ftc.teamcode.backend.templates.ClassTemplates.RobotInfo;
+import org.firstinspires.ftc.teamcode.backend.templates.ClassTemplates.RobotOpMode;
+import org.firstinspires.ftc.teamcode.backend.info.BIOBUZZPoints;
+
+import org.firstinspires.ftc.teamcode.backend.info.MetaPose;
+
 import java.lang.reflect.InvocationTargetException;
 
 public class RobotCommons {
@@ -29,6 +33,11 @@ public class RobotCommons {
         STALLED,
         CANCELLING
 
+    }
+    public static class BadRobotException extends RuntimeException {
+        public BadRobotException(Throwable e){
+            super(e);
+        }
     }
     public static void initializeFollower(HardwareMap hardwareMap){
         follower = Constants.create(hardwareMap);
@@ -70,7 +79,7 @@ public class RobotCommons {
         powers = ManualDrive.fieldCentric(-opMode.gamepad1.left_stick_x, opMode.gamepad1.left_stick_y, opMode.gamepad1.right_stick_x, follower.pose().heading());
     }
 
-    public static <T extends RobotInfo> void opModeInitialize(RobotOpMode opMode, Class<T> botType, Alliance alliance, MetaPose startPose) throws NoSuchMethodException, InvocationTargetException, IllegalAccessException, InstantiationException {
+    public static <T extends RobotInfo> void opModeInitialize(RobotOpMode opMode, Class<T> botType, Alliance alliance, MetaPose startPose) throws NoSuchMethodException, IllegalAccessException, InstantiationException, InvocationTargetException {
         // Start Pedro
         initializePoseFactory();
         initializeFollower(opMode.hardwareMap);

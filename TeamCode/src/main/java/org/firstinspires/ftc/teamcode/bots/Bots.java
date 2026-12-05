@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.bots;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.backend.ClassTemplates;
+import org.firstinspires.ftc.teamcode.backend.templates.ClassTemplates;
 
 public class Bots {
     public static class BabyBot extends ClassTemplates.RobotInfo {

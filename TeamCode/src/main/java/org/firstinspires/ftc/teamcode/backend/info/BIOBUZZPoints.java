@@ -1,17 +1,18 @@
-package org.firstinspires.ftc.teamcode.backend;
+package org.firstinspires.ftc.teamcode.backend.info;
 
 
 
 import com.pedropathing.api.PoseFactory;
-import static org.firstinspires.ftc.teamcode.backend.MetaPose.MetaPoseType.ACTION_POINT;
-import org.firstinspires.ftc.teamcode.backend.ClassTemplates.RobotInfo;
+import static org.firstinspires.ftc.teamcode.backend.info.MetaPose.MetaPoseType.ACTION_POINT;
+import org.firstinspires.ftc.teamcode.backend.templates.ClassTemplates.RobotInfo;
+
 public class BIOBUZZPoints {
 
     // Declare Poses
     public static MetaPose HC, HF_FRONT, HF_H, HF_X;
     public static MetaPose HPC, HPF_FRONT, HPF_H, HPF_X;
     public static MetaPose EC, EF_FRONT, EF_H, EF_X;
-    static MetaPose EPC, EPF_FRONT, EPF_H, EPF_X;
+    public static MetaPose EPC, EPF_FRONT, EPF_H, EPF_X;
 
     // Game Setup
     public static double flowerEffectiveHALFWidth = 3.125, flowerEffectiveLength = 3.5;
@@ -29,8 +30,8 @@ public class BIOBUZZPoints {
     ++++++++++++++++
 
      */
-    // N = Home
-    // F = Enemy
+    // N = Near Alliance
+    // D = Distant Alliance
     // P = Perpendicular
     // C = Center
     // F = Flower

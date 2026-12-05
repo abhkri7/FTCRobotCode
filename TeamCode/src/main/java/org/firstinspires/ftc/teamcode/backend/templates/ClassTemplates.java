@@ -1,5 +1,6 @@
-package org.firstinspires.ftc.teamcode.backend;
+package org.firstinspires.ftc.teamcode.backend.templates;
 
+import java.util.ArrayDeque;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 public class ClassTemplates {
@@ -14,6 +15,7 @@ public class ClassTemplates {
                 driveCenterOffsetBack,
                 driveCenterOffsetFront;
 
+        ArrayDeque<String> ongoingCommands;
         public RobotInfo(double bW, double bL, double dCOL, double dCOR, double dCOB, double dCOF) {
             bodyWidth = bW;
             bodyLength = bL;
