@@ -1,21 +1,43 @@
 package org.firstinspires.ftc.teamcode.bots;
 
-import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.pedropathing.ivy.Scheduler;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.backend.components.Intake;
+import org.firstinspires.ftc.teamcode.backend.components.PathFollower;
+import org.firstinspires.ftc.teamcode.backend.info.Alliance;
+import org.firstinspires.ftc.teamcode.backend.info.BIOBUZZPoints;
+import org.firstinspires.ftc.teamcode.backend.info.MetaPose;
 import org.firstinspires.ftc.teamcode.backend.templates.ClassTemplates;
 
 public class Bots {
     public static class BabyBot extends ClassTemplates.RobotInfo {
-        DcMotorEx motorIntake;
-        public BabyBot(HardwareMap hardwareMap) {
-            super(5,5, 5, 5, 5, 5);
-            motorIntake = hardwareMap.get(DcMotorEx.class, "intake");
-            motorIntake.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-            motorIntake.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-            motorIntake.setVelocityPIDFCoefficients(1, 0, 0, 0);
-            motorIntake.setDirection(DcMotorEx.Direction.REVERSE);
-            motorIntake.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
+        public PathFollower follower;
+        public Intake intake;
+        public BabyBot() {
+        }
+        public void initialize(LinearOpMode opMode, MetaPose startPose){
+            Scheduler.reset();
+            follower = new PathFollower();
+            intake = new Intake(opMode.hardwareMap, "intake");
+
+            follower.initialize(opMode);
+        }
+        public void initializePoints(Alliance alliance){
+            BIOBUZZPoints.createPoses(this, follower.poseFactory, alliance);
+        }
+
+        @Override
+        public void drive() {
+            follower.controllerDrive();
+        }
+        @Override
+        public void tick(LinearOpMode opMode) {
+            follower.tick(opMode);
+        }
+        @Override
+        public void updatePosition(MetaPose startPose){
+            follower.updatePose(startPose);
         }
     }
 }

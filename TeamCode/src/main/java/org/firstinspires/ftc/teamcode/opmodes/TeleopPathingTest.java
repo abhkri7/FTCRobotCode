@@ -1,14 +1,14 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import static org.firstinspires.ftc.teamcode.backend.info.Alliance.RED;
-import static org.firstinspires.ftc.teamcode.backend.templates.RobotCommons.controllerDrive;
 import static org.firstinspires.ftc.teamcode.backend.templates.RobotCommons.opModeInitialize;
-import static org.firstinspires.ftc.teamcode.backend.templates.RobotCommons.tickPedro;
+import static org.firstinspires.ftc.teamcode.backend.templates.RobotCommons.robot;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.backend.info.BIOBUZZPoints;
 import org.firstinspires.ftc.teamcode.backend.templates.ClassTemplates.RobotOpMode;
+import org.firstinspires.ftc.teamcode.backend.templates.RobotCommons;
 import org.firstinspires.ftc.teamcode.bots.Bots.BabyBot;
 import org.firstinspires.ftc.teamcode.backend.templates.RobotCommons.BadRobotException;
 
@@ -16,16 +16,13 @@ import org.firstinspires.ftc.teamcode.backend.templates.RobotCommons.BadRobotExc
 public class TeleopPathingTest extends RobotOpMode {
     @Override
     public void runOpMode(){
-        try {
-            opModeInitialize(this, BabyBot.class, RED, BIOBUZZPoints.HC);
-        } catch (Exception e) {
-            throw new BadRobotException(e);
-        }
+        opModeInitialize(this, BabyBot.class, RED, BIOBUZZPoints.HC);
 
-        // Wait for Activation
+        robot.logging = true;
+
         while (opModeIsActive()) {
-            controllerDrive();
-            tickPedro(this, true);
+            robot.drive();
+            robot.tick(this);
         }
     }
 }
