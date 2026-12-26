@@ -1,10 +1,11 @@
-package org.firstinspires.ftc.teamcode.backend.info;
+package org.firstinspires.ftc.teamcode.backend.game;
 
 
 
 import com.pedropathing.api.PoseFactory;
-import static org.firstinspires.ftc.teamcode.backend.info.MetaPose.MetaPoseType.ACTION_POINT;
-import org.firstinspires.ftc.teamcode.backend.templates.ClassTemplates.RobotInfo;
+import static org.firstinspires.ftc.teamcode.backend.wrappers.MetaPose.MetaPoseType.ACTION_POINT;
+import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotBase;
+import org.firstinspires.ftc.teamcode.backend.wrappers.MetaPose;
 
 public class BIOBUZZPoints {
 
@@ -36,7 +37,7 @@ public class BIOBUZZPoints {
     // C = Center
     // F = Flower
     // X = Launch/Collect
-    static public void createPoses(RobotInfo bot, PoseFactory poseFactory, Alliance alliance){
+    static public void createPoses(RobotBase bot, PoseFactory poseFactory, Alliance alliance){
 
         if (alliance == Alliance.BLUE) {
             poseFactory.mirrorAroundPoint(0, 0);
