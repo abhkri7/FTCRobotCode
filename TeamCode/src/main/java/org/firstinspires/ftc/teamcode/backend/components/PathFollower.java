@@ -37,7 +37,6 @@ public class PathFollower extends Subsystem {
 
 
     public void trackPedro(RobotOpMode opMode) {
-        Scheduler.execute();
         follower.update();
 
         // TODO: Path Cancellation and Timer Stuffs
@@ -59,7 +58,7 @@ public class PathFollower extends Subsystem {
     }
     public void tick(RobotOpMode opMode){
         trackPedro(opMode);
-        if (opMode.opModeType == TemplateFile.OpModeType.TELEOP){
+        if (opMode.isTeleOp()){
             controllerDrive();
         }
         opMode.telemetry.update();

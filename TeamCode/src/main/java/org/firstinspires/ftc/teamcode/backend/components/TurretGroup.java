@@ -4,9 +4,9 @@ import com.pedropathing.ivy.Command;
 
 import org.firstinspires.ftc.teamcode.backend.commons.Templates;
 
-public class TurretAssembly extends BaseServoGroup {
+public class TurretGroup extends BaseServoGroup {
     double[] degreeOffsets;
-    public TurretAssembly(Templates.RobotOpMode opMode, String... servoNames){
+    public TurretGroup(Templates.RobotOpMode opMode, String... servoNames){
         super(opMode, servoNames);
     }
     public void defineOffsets(double... offsets){

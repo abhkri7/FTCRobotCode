@@ -4,39 +4,30 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.onbotjava.handlers.file.TemplateFile;
+import org.firstinspires.ftc.teamcode.backend.wrappers.UserGamepad;
 import org.firstinspires.ftc.teamcode.backend.components.Shooter;
-import org.firstinspires.ftc.teamcode.backend.components.TurretAssembly;
+import org.firstinspires.ftc.teamcode.backend.components.TurretGroup;
 import org.firstinspires.ftc.teamcode.backend.game.Alliance;
 import org.firstinspires.ftc.teamcode.backend.wrappers.MetaPose;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class Templates {
-    static public abstract class RobotOpMode extends LinearOpMode {
+    static public abstract class RobotOpMode<Bot extends RobotBase> extends LinearOpMode {
         private TemplateFile.OpModeType opModeType;
-        public RobotBase bot;
+        public Bot bot;
         public Timer opModeTimer;
         protected List<LynxModule> hubs;
 
-        public static <T extends RobotBase> void instantiateBot(RobotOpMode opMode, Class<T> botType){
-            try {
-                opMode.bot = botType.getDeclaredConstructor(HardwareMap.class).newInstance();
-            } catch (BadRobotException | NoSuchMethodException | IllegalAccessException |
-                     InstantiationException | InvocationTargetException e){
-                throw new BadRobotException(e);
-            }
-        }
-
-        public <T extends RobotBase> void initializeContext(Class<T> botType, Alliance alliance, MetaPose startPose, boolean withLog){
+        public void initializeContext(Supplier<Bot> botSupplier, Alliance alliance, MetaPose startPose, boolean withLog){
             opModeTimer = new Timer();
 
             // Create Robot if Needed
             if (this.isAutonomous()) {
-                instantiateBot(this, botType);
+                bot = botSupplier.get();
             }
 
             bot.initialize(this, startPose, withLog);
@@ -53,6 +44,8 @@ public class Templates {
 
         protected void executeTeleOp() {opModeType = TemplateFile.OpModeType.UTILITY;};
         protected void executeAutonomous() {opModeType = TemplateFile.OpModeType.UTILITY;};
+
+        public abstract void setControllerBindings(UserGamepad gamepad);
 
         @Override
         public void runOpMode() {
@@ -108,8 +101,7 @@ public class Templates {
         //                  return Command.build().(...type...);
         //           }
         public abstract Command runIntake(double speed);
-        public abstract Command aim(TurretAssembly turret, Shooter shooter, double relativeX, double relativeY, double relativeZ);
-        public abstract Command fire(TurretAssembly turret, Shooter shooter, double relativeX, double relativeY, double relativeZ);
+        public abstract Command aim(TurretGroup turret, Shooter shooter);
+        public abstract Command fire(TurretGroup turret, Shooter shooter);
     }
-
 }

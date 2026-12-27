@@ -8,6 +8,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
+import org.firstinspires.ftc.teamcode.backend.wrappers.UserGamepad;
 
 @Autonomous(name = "AutoPath", group = "Autonomous")
 public class AutoPathingTest extends RobotOpMode {
@@ -26,5 +27,10 @@ public class AutoPathingTest extends RobotOpMode {
             autoRoutine();
             telemetry.update();
         }
+    }
+
+    @Override
+    public void setControllerBindings(UserGamepad gamepad) {
+
     }
 }

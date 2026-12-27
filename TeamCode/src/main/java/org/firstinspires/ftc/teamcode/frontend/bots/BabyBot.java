@@ -3,10 +3,11 @@ package org.firstinspires.ftc.teamcode.frontend.bots;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 
+import org.firstinspires.ftc.teamcode.backend.wrappers.UserGamepad;
 import org.firstinspires.ftc.teamcode.backend.components.Intake;
 import org.firstinspires.ftc.teamcode.backend.components.PathFollower;
 import org.firstinspires.ftc.teamcode.backend.components.Shooter;
-import org.firstinspires.ftc.teamcode.backend.components.TurretAssembly;
+import org.firstinspires.ftc.teamcode.backend.components.TurretGroup;
 import org.firstinspires.ftc.teamcode.backend.game.Alliance;
 import org.firstinspires.ftc.teamcode.backend.game.BIOBUZZPoints;
 import org.firstinspires.ftc.teamcode.backend.commons.Templates;
@@ -16,19 +17,21 @@ public class BabyBot extends Templates.RobotBase {
     public PathFollower follower;
     public Shooter shooter;
     public Intake intake;
-    public TurretAssembly turret;
-
+    public TurretGroup turret;
+    public UserGamepad gamepad;
     // Initialization Methods
     public BabyBot() {
     }
 
     public void initialize(Templates.RobotOpMode opMode, MetaPose startPose, boolean logging) {
         Scheduler.reset();
+
         // Create Components
         follower = new PathFollower();
         intake = new Intake(opMode, "intake");
         shooter = new Shooter(opMode, 15, 15, "shooter");
-        turret = new TurretAssembly(opMode, "shooter");
+        turret = new TurretGroup(opMode, "shooter");
+        gamepad = new UserGamepad(opMode, opMode.gamepad1);
 
         // Define Component Metadata
         intake.defineRatios(5);
@@ -41,9 +44,11 @@ public class BabyBot extends Templates.RobotBase {
         intake.initialize(opMode);
         shooter.initialize(opMode);
         turret.initialize(opMode);
+        gamepad.initialize(opMode);
 
         // Set Logging
         this.logging = logging;
+
     }
 
     public void initializePoints(Alliance alliance) {
@@ -57,18 +62,18 @@ public class BabyBot extends Templates.RobotBase {
     // Robot Ticking
     public void tick(Templates.RobotOpMode opMode) {
         follower.tick(opMode);
+        Scheduler.execute();
+
     }
 
     // Robot Commands
-    public Command runIntake(double speed) {
-        return Command.build();
-    }
+    public Command runIntake(double speed) {return intake.setSpeed(speed);}
 
-    public Command aim(TurretAssembly turret, Shooter shooter, double relativeX, double relativeY, double relativeZ) {
+    public Command aim(TurretGroup turret, Shooter shooter) {
         return null;
     }
 
-    public Command fire(TurretAssembly turret, Shooter shooter, double relativeX, double relativeY, double relativeZ) {
+    public Command fire(TurretGroup turret, Shooter shooter) {
         return null;
     }
 

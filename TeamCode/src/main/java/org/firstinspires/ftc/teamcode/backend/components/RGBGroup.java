@@ -6,8 +6,8 @@ import org.firstinspires.ftc.teamcode.backend.commons.Templates;
 
 import java.util.Arrays;
 
-public class RGBIndicators extends BaseServoGroup{
-    public RGBIndicators(Templates.RobotOpMode opMode, String... indicatorNames){
+public class RGBGroup extends BaseServoGroup{
+    public RGBGroup(Templates.RobotOpMode opMode, String... indicatorNames){
         super(opMode, indicatorNames);
         degreeSpans = new double[indicatorNames.length];
         Arrays.fill(degreeSpans, 360);
