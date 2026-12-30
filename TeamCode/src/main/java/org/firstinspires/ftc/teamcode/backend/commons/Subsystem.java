@@ -9,11 +9,11 @@ public abstract class Subsystem {
     public boolean logging = false;
     protected SystemState state = SystemState.CREATED;
 
-    public abstract void initialize(Templates.RobotOpMode opMode);
+    public abstract void initialize(Templates.RobotOpMode<? extends Templates.RobotBase> opMode);
 
     public abstract SystemState getStatus();
     //
-    public static Servo[] acquireServos(Templates.RobotOpMode opMode, String... names) {
+    public static Servo[] acquireServos(Templates.RobotOpMode<? extends Templates.RobotBase> opMode, String... names) {
         Servo[] motorList = new Servo[names.length];
         for (int i = 0; i < names.length; i++) {
             motorList[i] = opMode.hardwareMap.get(Servo.class, names[i]);
@@ -21,7 +21,7 @@ public abstract class Subsystem {
         return motorList;
     }
 
-    public static DcMotorEx[] acquireMotors(Templates.RobotOpMode opMode, String... names) {
+    public static DcMotorEx[] acquireMotors(Templates.RobotOpMode<? extends Templates.RobotBase> opMode, String... names) {
         DcMotorEx[] motorList = new DcMotorEx[names.length];
         for (int i = 0; i < names.length; i++) {
             motorList[i] = opMode.hardwareMap.get(DcMotorEx.class, names[i]);
@@ -29,7 +29,7 @@ public abstract class Subsystem {
         return motorList;
     }
 
-    public static DcMotorEx[] acquireMotors(Templates.RobotOpMode opMode, Consumer<DcMotorEx> lambda, String... names) {
+    public static DcMotorEx[] acquireMotors(Templates.RobotOpMode<? extends Templates.RobotBase> opMode, Consumer<DcMotorEx> lambda, String... names) {
         DcMotorEx[] motorList = new DcMotorEx[names.length];
         for (int i = 0; i < names.length; i++) {
             motorList[i] = opMode.hardwareMap.get(DcMotorEx.class, names[i]);

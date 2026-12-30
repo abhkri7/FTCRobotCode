@@ -6,6 +6,7 @@ import com.pedropathing.controllers.PiecewiseController;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.backend.commons.Subsystem;
+import org.firstinspires.ftc.teamcode.backend.commons.Templates;
 import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
 
 public class BaseServoGroup extends Subsystem {
@@ -13,12 +14,12 @@ public class BaseServoGroup extends Subsystem {
     protected Servo[] servos;
     protected double[] degreeSpans;
 
-    protected BaseServoGroup(RobotOpMode opMode, String... servoNames){
+    protected BaseServoGroup(String... servoNames){
         this.servoNames = servoNames;
         this.state = SystemState.CREATED;
     }
 
-    public void initialize(RobotOpMode opMode){
+    public void initialize(RobotOpMode<? extends Templates.RobotBase> opMode){
         servos = acquireServos(opMode, servoNames);
         state = SystemState.ACTIVATED;
     }

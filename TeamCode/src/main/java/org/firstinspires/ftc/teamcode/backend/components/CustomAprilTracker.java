@@ -1,29 +1,41 @@
 package org.firstinspires.ftc.teamcode.backend.components;
 
+import static org.firstinspires.ftc.teamcode.backend.commons.Subsystem.SystemState.ACTIVATED;
+
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.backend.commons.Subsystem;
 import org.firstinspires.ftc.teamcode.backend.commons.Templates;
 
 public class CustomAprilTracker extends Subsystem {
     private Limelight3A limelight;
     private LLResult data;
+    private int allianceOffset = 0, currentQuadrant = 0;
+    public CustomAprilTracker(Templates.RobotOpMode<? extends Templates.RobotBase> opMode, String name){
+        limelight = opMode.hardwareMap.get(Limelight3A.class, name);
+    }
+    public void initialize(Templates.RobotOpMode<? extends Templates.RobotBase> opMode) {
+        allianceOffset = opMode.robotAlliance.ordinal() * 4;
 
-    public void initialize(Templates.RobotOpMode opMode) {
-        limelight.pipelineSwitch(0);
+        limelight.pipelineSwitch(allianceOffset);
         limelight.start();
+
+        this.state = ACTIVATED;
     }
 
-    public LLResult getData() {
-        data = limelight.getLatestResult();
-        return data;
+    public void setQuadrant(byte quadrant){
+        if (currentQuadrant != (currentQuadrant = quadrant)) {
+            limelight.pipelineSwitch(allianceOffset + quadrant);
+        }
     }
 
-    public void setAlgorithm(byte id){
-         limelight.pipelineSwitch(id);
+    public Pose3D getRobotPosition() {
+        return limelight.getLatestResult().getBotpose();
     }
+
     public SystemState getStatus() {
-        return null;
+        return state;
     }
 }

@@ -6,8 +6,8 @@ import org.firstinspires.ftc.teamcode.backend.commons.Templates;
 
 public class TurretGroup extends BaseServoGroup {
     double[] degreeOffsets;
-    public TurretGroup(Templates.RobotOpMode opMode, String... servoNames){
-        super(opMode, servoNames);
+    public TurretGroup(Templates.RobotOpMode<? extends Templates.RobotBase> opMode, String... servoNames){
+        super(servoNames);
     }
     public void defineOffsets(double... offsets){
         degreeOffsets = offsets;

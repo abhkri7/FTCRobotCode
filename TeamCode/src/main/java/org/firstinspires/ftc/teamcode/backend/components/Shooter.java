@@ -8,13 +8,15 @@ import com.pedropathing.ivy.behaviors.ConflictBehavior;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import org.firstinspires.ftc.teamcode.backend.commons.Templates.*;
+import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotBase;
+import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
+
 /// ROBOT READINGS HERE:
 /// Applies PID to the motors, reads them only once
 public class Shooter extends BaseMotorGroup {
     double driveCenterOffsetX, driveCenterOffsetY;
-    public Shooter(RobotOpMode opMode, double offsetX, double offsetY, String... motorNames){
-        super(opMode, motorNames);
+    public Shooter(RobotOpMode<? extends RobotBase> opMode, double offsetX, double offsetY, String... motorNames){
+        super(createPiecewise(1,2,3), motorNames);
 
         // Set Physical Positioning of Shooter
         this.driveCenterOffsetX = offsetX;

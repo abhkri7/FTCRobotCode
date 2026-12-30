@@ -1,49 +1,58 @@
 package org.firstinspires.ftc.teamcode.backend.components;
 
-import com.pedropathing.api.PoseFactory;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 import com.pedropathing.utils.Timer;
 
-import org.firstinspires.ftc.onbotjava.handlers.file.TemplateFile;
-import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
 import org.firstinspires.ftc.teamcode.backend.commons.Subsystem;
+import org.firstinspires.ftc.teamcode.backend.commons.Templates;
+import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
 import org.firstinspires.ftc.teamcode.dependencies.pedro.Constants;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-public class PathFollower extends Subsystem {
+public class CommandFollower extends Subsystem {
+    public DrivePowers powers;
     public Follower follower;
-    public PoseFactory poseFactory;
-    private Timer pathTimer;
+    public byte quadrant;
 
-    public void initialize(RobotOpMode opMode){
+    // Initialization
+    public void initialize(RobotOpMode<? extends Templates.RobotBase> opMode){
         state = SystemState.ACTIVATED;
 
-        // Reset Pedro
+        // Reset Ivy
         Scheduler.reset();
-        pathTimer.reset();
 
-        // Instantiate "Controller Objects"
-        poseFactory = PoseFactory.degrees();
+        // Instantiate Pedro Follower
         follower = Constants.create(opMode.hardwareMap);
-        powers = ManualDrive.fieldCentric(-opMode.gamepad1.left_stick_x, opMode.gamepad1.left_stick_y, opMode.gamepad1.right_stick_x, follower.pose().heading());
+    }
+    // Input & Calculation Functions
+    public static double getQuadrant(Pose position){
+        return Math.signum(position.x()) * 2 + Math.signum(position.y());
     }
 
-    public SystemState getStatus() {
-        return state;
+    public void queue(Command... commands){
+        Scheduler.schedule(commands);
+    }
+    public void setStickInputs(double leftStickX, double leftStickY, double rightStickX, double rightStickY){
+        powers = ManualDrive.fieldCentric(-leftStickX, leftStickY, rightStickX, rightStickY);
     }
 
-
-    public void trackPedro(RobotOpMode opMode) {
+    // Pedro Pathing
+    public void trackPedro(RobotOpMode<? extends Templates.RobotBase> opMode) {
+        Scheduler.execute();
         follower.update();
-
         // TODO: Path Cancellation and Timer Stuffs
         // if (follower.pathIndex() != lastPathNumber){
         //    lastPathNumber = follower.pathIndex();
         //    pathTimer.reset();
         // }
+
+        quadrant = (byte) getQuadrant(follower.pose());
 
         if (logging) {
             opMode.telemetry.addData("x", follower.pose().x());
@@ -54,27 +63,25 @@ public class PathFollower extends Subsystem {
             opMode.telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
             opMode.telemetry.addData("Path number", follower.pathIndex());
         }
-
     }
-    public void tick(RobotOpMode opMode){
+
+    public void tick(RobotOpMode<? extends Templates.RobotBase> opMode){
+
         trackPedro(opMode);
+
         if (opMode.isTeleOp()){
-            controllerDrive();
+            ManualDrive.driveOrHold(follower, powers);
         }
         opMode.telemetry.update();
     }
-    // Poses
+
     public void updatePose(Pose pose){
         follower.setPose(pose);
         follower.update();
     }
 
 
-    // OpModes
-    public DrivePowers powers;
-
-    // Tele-Op Controller
-    public void controllerDrive(){
-        ManualDrive.driveOrHold(follower, powers);
+    public SystemState getStatus() {
+        return state;
     }
 }

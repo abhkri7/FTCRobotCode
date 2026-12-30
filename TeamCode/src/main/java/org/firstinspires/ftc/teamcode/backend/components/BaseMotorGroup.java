@@ -6,7 +6,8 @@ import com.pedropathing.controllers.PiecewiseController;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.backend.commons.Subsystem;
-import org.firstinspires.ftc.teamcode.backend.commons.Templates.*;
+import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotBase;
+import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
 
 import java.util.function.Consumer;
 
@@ -20,18 +21,19 @@ public class BaseMotorGroup extends Subsystem {
 
     PiecewiseController PID;
 
-    protected BaseMotorGroup(RobotOpMode opMode, String... motorNames){
+    protected BaseMotorGroup(PiecewiseController pid, String... motorNames){
         this.motorNames = motorNames;
+        this.PID = pid;
         this.state = SystemState.CREATED;
     }
 
-    public void initialize(RobotOpMode opMode){
+    public void initialize(RobotOpMode<? extends RobotBase> opMode){
         motors = acquireMotors(opMode, this.tuningFunction, motorNames);
         state = SystemState.ACTIVATED;
     }
 
     // PID Functions
-    public void velocityMotorPID(double targetSpeed) {
+    protected void velocityMotorPID(double targetSpeed) {
         avgPIDVelocityError = 0;
         for (int i = 0; i < motorNames.length; i++){
             double currentVelocity = motors[i].getVelocity();
@@ -40,7 +42,7 @@ public class BaseMotorGroup extends Subsystem {
         }
     }
 
-    public void positionMotorPID(double targetPosition){
+    protected void positionMotorPID(double targetPosition){
         avgPIDPositionError = 0;
         for (int i = 0; i < motorNames.length; i++){
             double currentPosition = motors[i].getCurrentPosition(); // Cache Position

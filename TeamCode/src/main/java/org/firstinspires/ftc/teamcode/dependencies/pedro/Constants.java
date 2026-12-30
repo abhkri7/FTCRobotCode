@@ -62,6 +62,9 @@ public class Constants {
                 c.maxAchievableStrafeVelocity.set(45.133724194212206);
                 c.naturalForwardDeceleration.set(46.043008703529885);
                 c.naturalStrafeDeceleration.set(72.426163622343);
+
+                // Set Path Timeout
+                c.timeoutConstraint.set(100.0);
             }
     );
     public static Follower create(HardwareMap h) {

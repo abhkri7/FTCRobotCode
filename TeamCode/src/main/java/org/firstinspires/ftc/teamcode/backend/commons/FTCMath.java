@@ -15,22 +15,23 @@ public class FTCMath {
             this.y = py;
         }
     }
-
     // 2D Calculations
-    static Pair<Double, Double> translate2D(double x, double y, Origin from, Origin to){
-        return new Pair<Double, Double>(to.x - from.x + x, to.y - from.y + y);
+    static double[] translate2D(double x, double y, Origin from, Origin to){
+        return new double[]{to.x - from.x + x, to.y - from.y + y};
     }
-    static Pair<Double, Double> translate2D(double x, double y, double dX, double dY){
-        return new Pair<Double, Double>(x + dX, y + dY);
+    static double[] translate2D(double x, double y, double dX, double dY){
+        return new double[]{x + dX, y + dY};
     }
-    static Pair<Double, Double> rotatePoint2D(double x, double y, Origin origin, double angleDeg){
+    static double[] rotatePoint2D(double x, double y, Origin origin, double angleDeg){
         double angleRad = Math.toRadians(angleDeg);
-        double cosine = Math.cos(angleDeg);
-        double sine = Math.sin(angleDeg);
+        double cosine = Math.cos(angleRad);
+        double sine = Math.sin(angleRad);
         x -= origin.x;
         y -= origin.y;
-        return new Pair<Double, Double>((x * cosine - y * sine) + origin.x, // Rotation of X coordinate
-                                        (x * sine + y * cosine) + origin.y); // Rotation of Y coordinate
+        return new double[]{
+                (x * cosine - y * sine) + origin.x, // Rotation of X coordinate
+                (x * sine + y * cosine) + origin.y  // Rotation of Y coordinate
+        };
     }
     static double findAngle2D(double fromX, double fromY, double toX, double toY){
         return Math.atan2(toY - fromY, toX - fromX);
