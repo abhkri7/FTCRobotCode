@@ -15,6 +15,7 @@ public class BIOBUZZPoints {
     public static Pose HPC, HPF_FRONT, HPF_H, HPF_X;
     public static Pose EC, EF_FRONT, EF_H, EF_X;
     public static Pose EPC, EPF_FRONT, EPF_H, EPF_X;
+    public static Pose HTO, HTT, ETO, ETT;
 
     // Game Setup
     public static double flowerEffectiveHALFWidth = 3.125, flowerEffectiveLength = 3.5;
@@ -39,7 +40,8 @@ public class BIOBUZZPoints {
     // C = Center
     // F = Flower
     // X = Launch/Collect
-
+    // O = One
+    // T = Hive Shooting Target / Two
      public static void initialize(Templates.RobotOpMode<? extends RobotBase> opMode){
         poseFactory = PoseFactory.degrees();
         if (opMode.robotAlliance == Alliance.BLUE) {
@@ -65,6 +67,11 @@ public class BIOBUZZPoints {
         EPF_FRONT = poseFactory.of( -24, 72 - opMode.bot.driveCenterOffsetFront + flowerEffectiveLength,-90);
         EPF_H = poseFactory.of( -24 - flowerEffectiveHALFWidth - opMode.bot.driveCenterOffsetLeft, 72 - opMode.bot.driveCenterOffsetFront,-90);
         EPF_X = poseFactory.of( -72 + flowerEffectiveHALFWidth + opMode.bot.driveCenterOffsetFront, 72 - opMode.bot.driveCenterOffsetRight,180);
+
+        HTO = poseFactory.of(-15.6, -13.2, 0);
+        HTT = poseFactory.of(15.6, -13.2, 0);
+        ETO = poseFactory.of(-15.6, 13.2, 0);
+        ETT = poseFactory.of(15.6, 13.2, 0);
     }
 
 }

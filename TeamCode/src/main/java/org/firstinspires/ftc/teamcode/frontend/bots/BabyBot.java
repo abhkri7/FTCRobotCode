@@ -1,20 +1,22 @@
 package org.firstinspires.ftc.teamcode.frontend.bots;
 
-import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 
-import org.firstinspires.ftc.teamcode.backend.components.CustomAprilTracker;
-import org.firstinspires.ftc.teamcode.backend.wrappers.Gamepad;
-import org.firstinspires.ftc.teamcode.backend.components.Intake;
-import org.firstinspires.ftc.teamcode.backend.components.CommandFollower;
-import org.firstinspires.ftc.teamcode.backend.components.Shooter;
-import org.firstinspires.ftc.teamcode.backend.components.TurretGroup;
-import org.firstinspires.ftc.teamcode.backend.game.BIOBUZZPoints;
+import org.firstinspires.ftc.teamcode.backend.commons.FTCMath;
 import org.firstinspires.ftc.teamcode.backend.commons.Templates;
+import org.firstinspires.ftc.teamcode.backend.components.input.CustomAprilTracker;
+import org.firstinspires.ftc.teamcode.backend.components.output.CommandFollower;
+import org.firstinspires.ftc.teamcode.backend.components.output.Intake;
+import org.firstinspires.ftc.teamcode.backend.components.output.Shooter;
+import org.firstinspires.ftc.teamcode.backend.components.output.TurretGroup;
+import org.firstinspires.ftc.teamcode.backend.game.BIOBUZZPoints;
+import org.firstinspires.ftc.teamcode.backend.wrappers.CommandSupplier;
+import org.firstinspires.ftc.teamcode.backend.wrappers.Gamepad;
 import org.firstinspires.ftc.teamcode.backend.wrappers.Routes;
 import org.firstinspires.ftc.teamcode.backend.wrappers.Routes.Route;
 import org.firstinspires.ftc.teamcode.dependencies.excerpts.solverslib.InterpLUT;
@@ -32,6 +34,12 @@ public class BabyBot extends Templates.RobotBase {
     public Gamepad gamepad;
     public InterpLUT shooterLUT;
 
+    // Constants
+    public final double limelightErrorAltitude = 15; // INCHES
+
+    // State Variables
+    public double[] requestedGoalRCoordinates;
+
     // Auton Variables
     public Supplier<Command> pathGenerator = null;
 
@@ -41,6 +49,7 @@ public class BabyBot extends Templates.RobotBase {
 
     public void reset(Templates.RobotOpMode<? extends Templates.RobotBase> opMode) {
         Scheduler.reset();
+
         // Create Components
         aprilTracker = new CustomAprilTracker(opMode, "limelight");
         follower = new CommandFollower();
@@ -55,6 +64,7 @@ public class BabyBot extends Templates.RobotBase {
         intake.defineRatios(5);
         shooter.defineRatios(5);
         turret.defineDegreeSpans(360);
+        turret.definePositions(new Pose(50,50,50));
         turret.defineOffsets(50);
         gamepad.defineTuner(opMode::setControllerBindings);
 
@@ -94,46 +104,56 @@ public class BabyBot extends Templates.RobotBase {
         opMode.waitForStart();
     }
 
-    @Override
-    public void prepareAutonPath(Supplier<Command> generator) {
-        pathGenerator = generator;
-    }
-
     // Robot Ticking
     public void tick(Templates.RobotOpMode<BabyBot> opMode) {
-        gamepad.tick();
+
+        // Update Limelight
         aprilTracker.setQuadrant(follower.quadrant); // Rather have Limelight use "stale" quadrant data than Follower use stale position data
-        follower.setStickInputs(gamepad.LEFT_STICK_X.getAsDouble(),
-                                gamepad.LEFT_STICK_Y.getAsDouble(),
-                                gamepad.RIGHT_STICK_X.getAsDouble(),
-                                gamepad.RIGHT_STICK_Y.getAsDouble());
+
+        // Update Position and Tracking
+        follower.updatePose(aprilTracker.getRobotPosition(), limelightErrorAltitude);
+        this.storeGoalInRobotCentric(BIOBUZZPoints.ETT);
+
+        if (opMode.isTeleOp()) {
+            follower.setStickInputs(gamepad.LEFT_STICK_X.getAsDouble(),
+                    gamepad.LEFT_STICK_Y.getAsDouble(),
+                    gamepad.RIGHT_STICK_X.getAsDouble(),
+                    gamepad.RIGHT_STICK_Y.getAsDouble());
+        }
+
+        gamepad.tick();
         follower.tick(opMode);
 
     }
 
-    // Robot Commands
-    public Command runIntake(double speed) {return intake.setSpeed(speed);}
 
-    public Command aim(TurretGroup turret, Shooter shooter) {
-        return sequential(shooter.setSpeed(shooterLUT.get(9)), turret.aimAngle(30.0, (byte)0)); // TODO: ACTUAL SHOOTING CODE
+    public void prepareAutonPath(Supplier<Command> generator) { pathGenerator = generator; }
+    public void updatePosition(Pose startPose) { follower.updatePose(startPose); }
+    public double getCompletion(){ return follower.follower.completion(); }
+
+    // Calculation Helpers
+    public void storeGoalInRobotCentric(Pose target){
+        Pose relativePosition = target.minus(follower.follower.pose());
+        requestedGoalRCoordinates = FTCMath.rotatePoint2D(relativePosition.x(), relativePosition.y(), FTCMath.Origin.MISCELLANEOUS, follower.follower.pose().heading());
     }
 
-    public Command fire(TurretGroup turret, Shooter shooter) {
-        return null;
+    public double calculateShooterSpeed(InterpLUT lut, double[] coords){
+        return lut.get(FTCMath.distance2D(0,0, coords[0], coords[1]));
     }
 
+    // Override-Dependent Commands
+    public Command runIntake(double speed) { return intake.setSpeed(speed); }
+    public Command runRoute(Route route) { return follow(follower.follower, route.currentPath); }
 
-    public void updatePosition(Pose startPose) {
-        follower.updatePose(startPose);
+    public Command runAiming = Command.build().setExecute(() ->
+        turret.aim(requestedGoalRCoordinates[0], requestedGoalRCoordinates[1], (byte)0)
+    );
+
+    // State-Dependent Commands (on the fly function calls)
+    public CommandSupplier fire(Shooter shooter) {
+        return () -> parallel(runAiming, shooter.setSpeed(calculateShooterSpeed(shooterLUT, requestedGoalRCoordinates)));
     }
 
-    @Override
-    public Command runRoute(Route route) {
-        return follow(follower.follower, route.currentPath);
-    }
-    public double getCompletion(){
-        return follower.follower.completion();
-    }
 
 
 }

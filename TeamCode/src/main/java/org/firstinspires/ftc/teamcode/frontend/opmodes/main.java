@@ -42,10 +42,9 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.teamcode.tests.LimelightUtil;
 
 import java.util.List;
-
-import org.firstinspires.ftc.teamcode.tests.LimelightUtil;
 
 @Config
 @TeleOp(name = "Sensor: Limelight3A", group = "Sensor")
@@ -69,7 +68,7 @@ public class main extends LinearOpMode {
         limeutils.limelight.pipelineSwitch(0);
         limeutils.limelight.start();
 
-        // Motor Object Retrieval
+        // MotorTransfer Object Retrieval
         DcMotorEx motorIntake = hardwareMap.get(DcMotorEx.class, "intake");
         DcMotorEx motorShooter = hardwareMap.get(DcMotorEx.class, "shooter");
 
@@ -79,7 +78,7 @@ public class main extends LinearOpMode {
         byte avgRedState = 2;
         byte avgBlueState = 2;
 
-        // Shooter Motor Configuration
+        // Shooter MotorTransfer Configuration
         motorIntake.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         motorIntake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         motorIntake.setVelocityPIDFCoefficients(1, 0, 0, 0);
@@ -104,7 +103,7 @@ public class main extends LinearOpMode {
             frameTimer += 1;
             motorIntake.setVelocity(intakeSpeed);
             motorShooter.setVelocity(shooterSpeed);
-            telemetry.addData("Motor Velocity", "speed: %.2f", motorIntake.getVelocity());
+            telemetry.addData("MotorTransfer Velocity", "speed: %.2f", motorIntake.getVelocity());
 
             LLResult result = limeutils.limelight.getLatestResult();
             limeutils.reportLimelightMetrics();

@@ -37,7 +37,6 @@ public abstract class Subsystem {
         }
         return motorList;
     }
-
     public enum SystemState {
         CREATED,
         ACTIVATED,

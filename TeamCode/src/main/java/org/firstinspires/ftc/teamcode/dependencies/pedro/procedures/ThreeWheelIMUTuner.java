@@ -39,13 +39,13 @@ public class ThreeWheelIMUTuner extends Procedure {
     public void run() throws InterruptedException {
         Inputs setup = inputs("Encoder + IMU Setup",
                 "Set encoder motor ports, IMU HardwareMap name, and Control Hub orientation.");
-        Inputs.Field<String> leftEncoder = setup.s("Left Encoder Motor Name").withDefault("lf");
-        Inputs.Field<String> rightEncoder = setup.s("Right Encoder Motor Name").withDefault("rr");
-        Inputs.Field<String> strafeEncoder = setup.s("Strafe Encoder Motor Name").withDefault("lr");
-        Inputs.Field<String> frontLeft = setup.s("Front Left Drive Motor Name").withDefault("lf");
-        Inputs.Field<String> backLeft = setup.s("Back Left Drive Motor Name").withDefault("lr");
-        Inputs.Field<String> frontRight = setup.s("Front Right Drive Motor Name").withDefault("rf");
-        Inputs.Field<String> backRight = setup.s("Back Right Drive Motor Name").withDefault("rr");
+        Inputs.Field<String> leftEncoder = setup.s("Left Encoder MotorTransfer Name").withDefault("lf");
+        Inputs.Field<String> rightEncoder = setup.s("Right Encoder MotorTransfer Name").withDefault("rr");
+        Inputs.Field<String> strafeEncoder = setup.s("Strafe Encoder MotorTransfer Name").withDefault("lr");
+        Inputs.Field<String> frontLeft = setup.s("Front Left Drive MotorTransfer Name").withDefault("lf");
+        Inputs.Field<String> backLeft = setup.s("Back Left Drive MotorTransfer Name").withDefault("lr");
+        Inputs.Field<String> frontRight = setup.s("Front Right Drive MotorTransfer Name").withDefault("rf");
+        Inputs.Field<String> backRight = setup.s("Back Right Drive MotorTransfer Name").withDefault("rr");
         Inputs.Field<String> imu = setup.s("IMU HardwareMap Name").withDefault("imu");
         Inputs.Field<RevHubOrientationOnRobot.LogoFacingDirection> logo =
                 setup.e("Logo Facing Direction", RevHubOrientationOnRobot.LogoFacingDirection.class)

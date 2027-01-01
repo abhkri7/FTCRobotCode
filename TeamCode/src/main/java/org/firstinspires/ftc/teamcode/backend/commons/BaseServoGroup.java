@@ -1,12 +1,10 @@
-package org.firstinspires.ftc.teamcode.backend.components;
+package org.firstinspires.ftc.teamcode.backend.commons;
 
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.controllers.PIDController;
 import com.pedropathing.controllers.PiecewiseController;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.backend.commons.Subsystem;
-import org.firstinspires.ftc.teamcode.backend.commons.Templates;
 import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
 
 public class BaseServoGroup extends Subsystem {
@@ -26,7 +24,7 @@ public class BaseServoGroup extends Subsystem {
 
     // Set Position
     public void positionServos(double targetPosition){
-        for (byte i = 0; i < servoNames.length; i++){;
+        for (byte i = 0; i < servoNames.length; i++){
             positionServo(i, targetPosition);
         }
     }

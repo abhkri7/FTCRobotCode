@@ -1,36 +1,33 @@
-package org.firstinspires.ftc.teamcode.backend.components;
+package org.firstinspires.ftc.teamcode.backend.commons;
 
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.controllers.PIDController;
 import com.pedropathing.controllers.PiecewiseController;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import org.firstinspires.ftc.teamcode.backend.commons.Subsystem;
 import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotBase;
 import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
 
-import java.util.function.Consumer;
-
-public class BaseMotorGroup extends Subsystem {
+abstract public class BaseMotorGroup extends Subsystem {
     protected String[] motorNames;
     protected DcMotorEx[] motors;
     protected double[] ratios;
     protected double avgPIDVelocityError;
     protected double avgPIDPositionError;
-    protected Consumer<DcMotorEx> tuningFunction;
-
-    PiecewiseController PID;
+    protected PiecewiseController PID;
 
     protected BaseMotorGroup(PiecewiseController pid, String... motorNames){
         this.motorNames = motorNames;
         this.PID = pid;
         this.state = SystemState.CREATED;
+
     }
 
     public void initialize(RobotOpMode<? extends RobotBase> opMode){
-        motors = acquireMotors(opMode, this.tuningFunction, motorNames);
+        motors = acquireMotors(opMode, this::tuneMotor, motorNames);
         state = SystemState.ACTIVATED;
     }
+    protected abstract void tuneMotor(DcMotorEx motor);
 
     // PID Functions
     protected void velocityMotorPID(double targetSpeed) {
@@ -54,9 +51,6 @@ public class BaseMotorGroup extends Subsystem {
     // "Define" Functions
     public void defineRatios(double... ratios) {
         this.ratios = ratios;
-    }
-    public void defineTuner(Consumer<DcMotorEx> tuningFunction){
-        this.tuningFunction = tuningFunction;
     }
     // State Stuff
     public SystemState getStatus() {

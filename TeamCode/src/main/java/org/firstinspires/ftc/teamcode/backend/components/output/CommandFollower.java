@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.backend.components;
+package org.firstinspires.ftc.teamcode.backend.components.output;
 
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
@@ -6,14 +6,13 @@ import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
-import com.pedropathing.utils.Timer;
 
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.backend.commons.Subsystem;
 import org.firstinspires.ftc.teamcode.backend.commons.Templates;
 import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
 import org.firstinspires.ftc.teamcode.dependencies.pedro.Constants;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 public class CommandFollower extends Subsystem {
     public DrivePowers powers;
@@ -75,6 +74,14 @@ public class CommandFollower extends Subsystem {
         opMode.telemetry.update();
     }
 
+    public void updatePose(Pose3D pose3D, double verticalThreshold){
+        if (pose3D != null){
+            Position position = pose3D.getPosition();
+            if (position.y >= verticalThreshold){
+                follower.setPose(new Pose(position.x, position.y, pose3D.getOrientation().getYaw()));
+            }
+        }
+    }
     public void updatePose(Pose pose){
         follower.setPose(pose);
         follower.update();

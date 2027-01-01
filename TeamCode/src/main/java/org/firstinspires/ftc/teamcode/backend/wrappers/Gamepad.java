@@ -4,7 +4,8 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 
 import org.firstinspires.ftc.teamcode.backend.commons.Subsystem;
-import org.firstinspires.ftc.teamcode.backend.commons.Templates.*;
+import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotBase;
+import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
 
 import java.util.ArrayList;
 import java.util.function.BooleanSupplier;
@@ -16,11 +17,11 @@ public class Gamepad extends Subsystem {
     private Consumer<Gamepad> responseDefiner;
 
     private final ArrayList<BooleanSupplier> voidTriggers = new ArrayList<>();
-    private final ArrayList<Command> voidBinds = new ArrayList<>();
+    private final ArrayList<CommandSupplier> voidBinds = new ArrayList<>();
 
     private final ArrayList<DoublePredicate> doubleVerifiers = new ArrayList<>();
     private final ArrayList<DoubleSupplier> doubleSuppliers = new ArrayList<>();
-    private final ArrayList<Command> doubleBinds = new ArrayList<>();
+    private final ArrayList<CommandSupplier> doubleBinds = new ArrayList<>();
 
     public final com.qualcomm.robotcore.hardware.Gamepad gamepad;
     public final byte id;
@@ -106,10 +107,6 @@ public class Gamepad extends Subsystem {
 
     }
 
-    public void defineTuner(Consumer<Gamepad> tuner){
-        this.responseDefiner = tuner;
-    }
-
     public void initialize(RobotOpMode<? extends RobotBase> opMode){
         state = SystemState.ACTIVATED;
         this.responseDefiner.accept(this);
@@ -122,25 +119,43 @@ public class Gamepad extends Subsystem {
         this.doubleSuppliers.trimToSize();
         this.doubleBinds.trimToSize();
     }
-    public <T> void defineConnection(BooleanSupplier trigger, Command bind){
+
+    // Define Configuration Tuner
+    public void defineTuner(Consumer<Gamepad> tuner){
+        this.responseDefiner = tuner;
+    }
+
+    // Define Connections
+    public void defineConnection(BooleanSupplier trigger, Command bind){
+        this.voidTriggers.add(trigger);
+        this.voidBinds.add(() -> bind);
+    }
+    public void defineConnection(BooleanSupplier trigger, CommandSupplier bind){
         this.voidTriggers.add(trigger);
         this.voidBinds.add(bind);
     }
-    public <T> void defineConnection(DoubleSupplier supplier, DoublePredicate comparator, Command bind){
+
+    public void defineConnection(DoubleSupplier supplier, DoublePredicate comparator, Command bind){
+        this.doubleSuppliers.add(supplier);
+        this.doubleVerifiers.add(comparator);
+        this.doubleBinds.add(() -> bind);
+    }
+    public void defineConnection(DoubleSupplier supplier, DoublePredicate comparator, CommandSupplier bind){
         this.doubleSuppliers.add(supplier);
         this.doubleVerifiers.add(comparator);
         this.doubleBinds.add(bind);
     }
 
+    // Tick Gamepad
     public void tick(){
         for (int i = 0; i < voidTriggers.size(); i++){
             if (voidTriggers.get(i).getAsBoolean()){
-                Scheduler.schedule(voidBinds.get(i));
+                Scheduler.schedule(voidBinds.get(i).generate());
             }
         }
         for (int i = 0; i < doubleVerifiers.size(); i++){
             if (doubleVerifiers.get(i).test(doubleSuppliers.get(i).getAsDouble())){
-                Scheduler.schedule(doubleBinds.get(i));
+                Scheduler.schedule(doubleBinds.get(i).generate());
             }
         }
     }

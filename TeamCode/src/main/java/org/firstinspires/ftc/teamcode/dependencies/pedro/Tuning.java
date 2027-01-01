@@ -2,11 +2,9 @@ package org.firstinspires.ftc.teamcode.dependencies.pedro;
 
 import com.pedropathing.algorithm.Foresight;
 import com.pedropathing.revhub.drivetrains.Mecanum;
-import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.pedropathing.tuning.autotune.Procedure;
 import com.pedropathing.tuning.autotune.Tuner;
-import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.dependencies.pedro.procedures.ForesightTuner;
 import org.firstinspires.ftc.teamcode.dependencies.pedro.procedures.MecanumTuner;

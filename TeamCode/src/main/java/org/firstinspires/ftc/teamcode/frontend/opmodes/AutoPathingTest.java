@@ -1,16 +1,15 @@
 package org.firstinspires.ftc.teamcode.frontend.opmodes;
-import com.pedropathing.ivy.Command;
 
-import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
-
-
 import static org.firstinspires.ftc.teamcode.backend.game.Alliance.RED;
+import static org.firstinspires.ftc.teamcode.backend.game.BIOBUZZPoints.EC;
+import static org.firstinspires.ftc.teamcode.backend.game.BIOBUZZPoints.EF_FRONT;
+import static org.firstinspires.ftc.teamcode.backend.game.BIOBUZZPoints.HC;
 
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.backend.commons.Templates.RobotOpMode;
-import static org.firstinspires.ftc.teamcode.backend.game.BIOBUZZPoints.*;
 import org.firstinspires.ftc.teamcode.backend.wrappers.Gamepad;
 import org.firstinspires.ftc.teamcode.backend.wrappers.Routes;
 import org.firstinspires.ftc.teamcode.backend.wrappers.Routes.Route;

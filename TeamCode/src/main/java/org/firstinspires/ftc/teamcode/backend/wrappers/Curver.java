@@ -5,8 +5,6 @@ import com.pedropathing.paths.curves.Curve;
 import com.pedropathing.paths.curves.Line;
 import com.pedropathing.paths.curves.bezier.BezierCurve;
 
-import org.jetbrains.annotations.NotNull;
-
 @FunctionalInterface
 public interface Curver{
     Curver line = (Pose... poses) -> new Line(poses[0], poses[1]);

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.backend.components;
+package org.firstinspires.ftc.teamcode.backend.components.input;
 
 import static org.firstinspires.ftc.teamcode.backend.commons.Subsystem.SystemState.ACTIVATED;
 
@@ -10,9 +10,10 @@ import org.firstinspires.ftc.teamcode.backend.commons.Subsystem;
 import org.firstinspires.ftc.teamcode.backend.commons.Templates;
 
 public class CustomAprilTracker extends Subsystem {
-    private Limelight3A limelight;
+    private final Limelight3A limelight;
     private LLResult data;
     private int allianceOffset = 0, currentQuadrant = 0;
+
     public CustomAprilTracker(Templates.RobotOpMode<? extends Templates.RobotBase> opMode, String name){
         limelight = opMode.hardwareMap.get(Limelight3A.class, name);
     }
@@ -32,7 +33,8 @@ public class CustomAprilTracker extends Subsystem {
     }
 
     public Pose3D getRobotPosition() {
-        return limelight.getLatestResult().getBotpose();
+        data = limelight.getLatestResult();
+        return data != null && data.isValid()? limelight.getLatestResult().getBotpose(): null;
     }
 
     public SystemState getStatus() {
